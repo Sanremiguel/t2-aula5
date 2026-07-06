@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proposta Comercial</title>
+<style>
+  :root{
+    --bg: #0B2036;
+    --bg-alt: #0F2842;
+    --card-bg: #123152;
+    --green-deep: #2F8F5F;
+    --green: #3DAA72;
+    --green-soft: rgba(61,170,114,0.16);
+    --gray-dark: #E7EDF3;
+    --gray-mid: #9FB3C8;
+    --gray-line: #24435F;
+    --white: #FFFFFF;
+    --shadow: 0 10px 30px rgba(0,0,0,0.28);
+  }
+
+  *{ box-sizing: border-box; }
+
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    background: var(--bg);
+    color: var(--gray-dark);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3{
+    font-family: Georgia, 'Times New Roman', serif;
+    color: var(--gray-dark);
+    margin: 0;
+    letter-spacing: 0.2px;
+  }
+
+  section{
+    padding: 72px 24px;
+  }
+
+  .container{
+    max-width: 880px;
+    margin: 0 auto;
+  }
+
+  /* ===== BLOCO 1 - HERO ===== */
+  .hero{
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 100px 24px 60px;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(61,170,114,0.14), transparent 45%),
+      radial-gradient(circle at 85% 80%, rgba(61,170,114,0.10), transparent 50%),
+      var(--bg);
+    overflow: hidden;
+  }
+
+  .close-btn{
+    position: absolute;
+    top: 28px;
+    right: 28px;
+    background: transparent;
+    border: 1.5px solid var(--gray-line);
+    color: var(--gray-mid);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s ease;
+  }
+  .close-btn:hover{
+    background: var(--green);
+    border-color: var(--green);
+    color: var(--white);
+  }
+
+  .eyebrow{
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+    font-size: 13px;
+    color: var(--green);
+    font-weight: 600;
+    margin-bottom: 18px;
+  }
+
+  .hero h1{
+    font-size: clamp(28px, 5vw, 46px);
+    max-width: 760px;
+    line-height: 1.25;
+  }
+
+  .hero p.sub{
+    margin-top: 22px;
+    color: var(--gray-mid);
+    font-size: 17px;
+    max-width: 560px;
+  }
+
+  .hero-graph{
+    margin-top: 48px;
+    width: 100%;
+    max-width: 560px;
+    opacity: 0.9;
+  }
+
+  /* ===== SEÇÕES GERAIS ===== */
+  .section-label{
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--green);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+  }
+
+  .section-title{
+    font-size: clamp(24px, 3.5vw, 32px);
+    margin-bottom: 28px;
+  }
+
+  .section-alt{
+    background: var(--bg-alt);
+  }
+
+  /* ===== BLOCO 2 - NECESSIDADE ===== */
+  .need-card{
+    background: var(--card-bg);
+    border: 1px solid var(--gray-line);
+    border-left: 4px solid var(--green);
+    border-radius: 10px;
+    padding: 32px;
+    box-shadow: var(--shadow);
+  }
+
+  .need-card p{
+    color: var(--gray-mid);
+    font-size: 16px;
+    margin: 0 0 14px;
+  }
+  .need-card p:last-child{ margin-bottom: 0; }
+
+  .need-highlights{
+    display: flex;
+    gap: 16px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+  }
+
+  .need-pill{
+    background: var(--green-soft);
+    color: var(--green);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  /* ===== BLOCO 3 - SOLUÇÕES ===== */
+  .solutions-grid{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .solution-item{
+    background: var(--card-bg);
+    border: 1px solid var(--gray-line);
+    border-radius: 10px;
+    padding: 26px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .solution-item:hover{
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+  }
+
+  .solution-icon{
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: var(--green-soft);
+    color: var(--green);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    margin-bottom: 14px;
+  }
+
+  .solution-item h3{
+    font-size: 17px;
+    margin-bottom: 8px;
+  }
+
+  .solution-item p{
+    color: var(--gray-mid);
+    font-size: 14.5px;
+    margin: 0;
+  }
+
+  /* ===== BLOCO 4 - INVESTIMENTO ===== */
+  .invest-grid{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 32px;
+  }
+
+  .invest-card{
+    background: var(--green-deep);
+    color: var(--white);
+    border-radius: 12px;
+    padding: 34px 28px;
+    text-align: center;
+  }
+
+  .invest-card.alt{
+    background: var(--card-bg);
+    color: var(--gray-dark);
+    border: 1px solid var(--gray-line);
+  }
+
+  .invest-card .label{
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.85;
+    margin-bottom: 10px;
+  }
+
+  .invest-card .value{
+    font-size: 32px;
+    font-weight: 700;
+    font-family: Georgia, serif;
+  }
+
+  .invest-card .value span{
+    font-size: 15px;
+    font-weight: 400;
+    opacity: 0.8;
+  }
+
+  .invest-note{
+    text-align: center;
+    color: var(--gray-mid);
+    font-size: 14px;
+    margin-bottom: 40px;
+  }
+
+  .deadline-box{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: var(--green-soft);
+    color: var(--green);
+    padding: 16px;
+    border-radius: 10px;
+    font-weight: 600;
+    margin-bottom: 44px;
+  }
+
+  .cta-wrap{
+    text-align: center;
+  }
+
+  .whatsapp-btn{
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--green);
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 16px;
+    padding: 16px 36px;
+    border-radius: 40px;
+    box-shadow: var(--shadow);
+    transition: background 0.25s ease, transform 0.2s ease;
+  }
+
+  .whatsapp-btn:hover{
+    background: var(--green-deep);
+    transform: translateY(-2px);
+  }
+
+  .cta-sub{
+    margin-top: 14px;
+    color: var(--gray-mid);
+    font-size: 13.5px;
+  }
+
+  footer{
+    text-align: center;
+    padding: 32px 24px;
+    color: var(--gray-mid);
+    font-size: 13px;
+    border-top: 1px solid var(--gray-line);
+  }
+
+  /* ===== RESPONSIVO ===== */
+  @media (max-width: 700px){
+    section{ padding: 56px 20px; }
+    .solutions-grid{ grid-template-columns: 1fr; }
+    .invest-grid{ grid-template-columns: 1fr; }
+    .hero{ padding-top: 90px; }
+    .close-btn{ top: 18px; right: 18px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ transition: none !important; }
+    html{ scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- ===== BLOCO 1: HERO ===== -->
+  <section class="hero">
+    <button class="close-btn" onclick="window.close()" title="Fechar proposta" aria-label="Fechar proposta">&times;</button>
+    <div class="eyebrow">Proposta Comercial · Sandra-IA</div>
+    <h1>Cada atendimento sem follow-up é uma venda que fica para trás.</h1>
+    <p class="sub">Uma proposta objetiva para organizar seus atendimentos, nunca mais perder um follow-up e enxergar tudo em um único painel.</p>
+
+    <svg class="hero-graph" viewBox="0 0 560 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <line x1="0" y1="120" x2="560" y2="120" stroke="#24435F" stroke-width="1"/>
+      <polyline points="0,100 70,90 140,95 210,70 280,75 350,45 420,55 490,20 560,25"
+        fill="none" stroke="#3DAA72" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="560" cy="25" r="5" fill="#3DAA72"/>
+    </svg>
+  </section>
+
+  <!-- ===== BLOCO 2: ENTENDENDO SUA NECESSIDADE ===== -->
+  <section>
+    <div class="container">
+      <span class="section-label">Diagnóstico</span>
+      <h2 class="section-title">Entendendo sua necessidade</h2>
+      <div class="need-card">
+        <p>Hoje, os atendimentos da sua empresa não têm um lugar único de registro, o que dificulta saber quem já foi contatado, quem precisa de retorno e em qual etapa cada cliente está.</p>
+        <p>Por isso, o objetivo deste projeto é entregar um sistema simples de <strong>cadastro de atendimentos</strong>, com <strong>data de follow-up</strong> definida para cada cliente, e um <strong>dashboard integrado</strong> que reúna esses dados em indicadores visuais e fáceis de acompanhar no dia a dia.</p>
+        <div class="need-highlights">
+          <span class="need-pill">Cadastro de atendimentos</span>
+          <span class="need-pill">Follow-up programado</span>
+          <span class="need-pill">Dashboard integrado</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BLOCO 3: SOLUÇÕES ===== -->
+  <section class="section-alt">
+    <div class="container">
+      <span class="section-label">Proposta técnica</span>
+      <h2 class="section-title">Soluções que serão entregues</h2>
+      <div class="solutions-grid">
+        <div class="solution-item">
+          <div class="solution-icon">01</div>
+          <h3>Cadastro completo de atendimentos</h3>
+          <p>Registro de cliente, serviço prestado, observações e histórico completo de cada interação.</p>
+        </div>
+        <div class="solution-item">
+          <div class="solution-icon">02</div>
+          <h3>Data de follow-up automática</h3>
+          <p>Cada atendimento recebe uma data de retorno, com alerta para não deixar nenhum cliente esquecido.</p>
+        </div>
+        <div class="solution-item">
+          <div class="solution-icon">03</div>
+          <h3>Dashboard integrado</h3>
+          <p>Painel com indicadores de atendimentos realizados, follow-ups pendentes e taxa de retorno.</p>
+        </div>
+        <div class="solution-item">
+          <div class="solution-icon">04</div>
+          <h3>Acesso multiusuário</h3>
+          <p>Cada colaborador acessa com seu próprio login, mantendo o controle sobre quem atendeu cada cliente.</p>
+        </div>
+        <div class="solution-item">
+          <div class="solution-icon">05</div>
+          <h3>Interface simples e objetiva</h3>
+          <p>Telas pensadas para o uso diário, sem exigir treinamento longo da equipe.</p>
+        </div>
+        <div class="solution-item">
+          <div class="solution-icon">06</div>
+          <h3>Inteligência artificial aplicada</h3>
+          <p>Camada de I.A. para apoiar priorização de follow-ups e identificar padrões nos atendimentos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BLOCO 4: INVESTIMENTO ===== -->
+  <section>
+    <div class="container">
+      <span class="section-label">Condições comerciais</span>
+      <h2 class="section-title">Investimento</h2>
+
+      <div class="invest-grid">
+        <div class="invest-card">
+          <div class="label">Implantação</div>
+          <div class="value">R$ 2.500,00</div>
+        </div>
+        <div class="invest-card alt">
+          <div class="label">Acesso por usuário</div>
+          <div class="value">R$ 150,00 <span>/ mês</span></div>
+        </div>
+      </div>
+      <p class="invest-note">Valor de acesso por usuário considerado como mensalidade recorrente. Caso a periodicidade combinada seja diferente, é só ajustar durante a conversa.</p>
+
+      <div class="deadline-box">
+        Prazo de desenvolvimento: 15 dias úteis
+      </div>
+
+      <div class="cta-wrap">
+        <a class="whatsapp-btn" target="_blank" rel="noopener"
+           href="https://wa.me/5511997036412?text=Oi%2C%20vi%20a%20proposta%20para%20a%20empresa%20Sandra-IA%20e%20gostaria%20de%20tirar%20algumas%20d%C3%BAvidas.">
+          Falar no WhatsApp
+        </a>
+        <div class="cta-sub">Resposta rápida para tirar dúvidas sobre a proposta.</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Proposta Comercial · Sandra-IA
+  </footer>
+
+</body>
+</html>
